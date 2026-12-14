@@ -1,3 +1,2 @@
-# MM Studio · Ambient
-
-Read README.md and DESIGN.md before building an artifact. Start from starter.html and use the shared ambient.css and ambient.js. Keep project content, artwork and custom behavior separate. Never overwrite an existing project to start another. Preserve the MM mark, appearance chooser, accessible navigation and focus styles. Match the subject with relevant media. Include descriptive alt text, captions for speech and an accessible alternative to video. Verify both themes, narrow screens, keyboard navigation and offline export. Never ship dead controls or present demo data as live.
+# MM Studio
+Read README.md and DESIGN.md. Start from project.js. Use a distinct id per artifact. Keep only the pages that serve the project. Build new page types in main.jsx with shared controls and tokens. Preserve the open-source licenses. Avoid unrelated changes to components, utils or the upstream theme. No automatic playback. Provide descriptive text for media. Test both appearances, small screens and keyboard use. Run npm test and npm run build. Deliver dist/Artifact.html when a portable file is needed.
