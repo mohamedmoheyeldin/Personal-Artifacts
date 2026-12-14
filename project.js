@@ -2,13 +2,17 @@
 import image from "./assets/ridge.webp";
 import video from "./assets/route.mp4";
 import poster from "./assets/route.webp";
+import { reference } from "./content/reference";
 export default {
+  studio: true,
+  allowLight: true,
+  documents: { reference },
   id: "field-notes-01",
   brand: "MM Studio",
   name: "Field Notes",
   edition: "Issue 01",
   subtitle: "Editorial workspace",
-  pages: ["tasks", "guide", "estimate", "media"],
+  pages: ["tasks", "guide", "estimate", "media", "reference"],
   title: "Launch checklist",
   description: "Prepare the first edition of your field guide for publication.",
   groups: ["Editorial", "Design", "Production"],
@@ -39,11 +43,12 @@ export default {
     ],
     [
       "Review and publish",
-      "Switch between both themes, test a narrow viewport and follow the page with the keyboard. Open the standalone export without a connection.",
+      "Switch between all available themes, test a narrow viewport and follow the page with the keyboard. Open the standalone export without a connection.",
       "Confirm that every link, filter and control has a purpose.",
     ],
   ],
   rate: 75,
+  mediaDescription: "Inspect the full image or play the route profile.",
   mediaTitle: "Alpine traverse",
   image,
   alt: "A solitary hiker on a ridge above layers of morning mist.",
@@ -52,4 +57,3 @@ export default {
   transcript:
     "Silent, six seconds. A marker follows an illustrative 8.4 km route. It climbs through a meadow and crosses a high pass before two dips and a final climb.",
 };
-

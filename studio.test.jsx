@@ -19,13 +19,17 @@ test("theme, search, task editor, reading, calculation and media", () => {
   const root = document.documentElement;
   expect(root.dataset.tone).toBe("midnight");
   expect(root.classList.contains("dark-mode")).toBe(true);
-  expect(screen.queryByText("Light")).toBeNull();
+  click("Light");
+  expect(root.dataset.tone).toBe("light");
+  expect(root.classList.contains("dark-mode")).toBe(false);
   click("Slate");
   expect(root.dataset.tone).toBe("slate");
   expect(JSON.parse(localStorage.getItem(key))).toBe("Slate");
   first.unmount();
   render(<App />);
-  expect(screen.getByText("Slate").getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByLabelText("Slate").getAttribute("aria-pressed")).toBe(
+    "true",
+  );
   click("Midnight");
   expect(root.dataset.tone).toBe("midnight");
   expect(document.documentElement.classList.contains("dark-mode")).toBe(true);
@@ -48,4 +52,3 @@ test("theme, search, task editor, reading, calculation and media", () => {
   click("Media");
   expect(document.querySelector("video").controls).toBe(true);
 });
-

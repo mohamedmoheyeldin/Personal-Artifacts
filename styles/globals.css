@@ -1,6 +1,11 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./theme.css";
 @import "./typography.css";
+
+@source "../main.jsx";
+@source "../components";
+@source "../ui";
+@source "../utils";
 
 @plugin "@tailwindcss/typography";
 @plugin "tailwindcss-react-aria-components";

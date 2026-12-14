@@ -48,13 +48,13 @@ select {
 }
 .workspace {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-columns: 254px minmax(0, 1fr);
   min-height: 100dvh;
 }
 header {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 22px;
   padding: 28px 16px;
   border-right: 1px solid var(--line);
   background: var(--rail);
@@ -206,7 +206,6 @@ h2 {
 .heading p {
   font-size: 15px;
 }
-.stats,
 .gallery,
 .split {
   display: grid;
@@ -215,34 +214,12 @@ h2 {
   margin-bottom: 26px;
 }
 .panel,
-.stat,
 dialog {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
   box-shadow: var(--shadow);
   min-width: 0;
-}
-.stat {
-  padding: 20px 22px;
-  font-weight: 550;
-}
-.stat svg {
-  color: var(--violet);
-}
-.stat strong {
-  display: block;
-  font-weight: 630;
-  font-size: 32px;
-  letter-spacing: -0.045em;
-  margin: 8px 0 3px;
-}
-.stat p {
-  font-size: 13px;
-  font-weight: 450;
-}
-.stat [role="progressbar"] {
-  margin-top: 11px;
 }
 .toolbar {
   padding: 18px 22px;
@@ -422,7 +399,7 @@ figcaption {
   }
   .switcher {
     margin: 0;
-    width: 163px;
+    width: 144px;
   }
   nav {
     grid-row: 2;
@@ -445,21 +422,6 @@ figcaption {
   .split {
     grid-template-columns: 1fr;
   }
-  .stats {
-    gap: 7px;
-    margin-bottom: 18px;
-  }
-  .stat {
-    padding: 12px 8px;
-    font-size: 12px;
-  }
-  .stat svg,
-  .stat p {
-    display: none;
-  }
-  .stat strong {
-    font-size: 22px;
-  }
   .toolbar {
     padding: 14px;
   }
@@ -475,15 +437,15 @@ figcaption {
   .find input {
     width: 100%;
   }
-  table,
-  tbody {
+  .taskPanel table,
+  .taskPanel tbody {
     display: block;
   }
-  thead {
+  .taskPanel thead {
     position: absolute;
     clip-path: inset(100%);
   }
-  tbody tr {
+  .taskPanel tbody tr {
     display: grid;
     grid-template-columns: 1fr auto auto;
     align-items: center;
@@ -491,23 +453,23 @@ figcaption {
     gap: 4px 10px;
     border-top: 1px solid var(--line);
   }
-  td,
-  td:first-child,
-  td:last-child {
+  .taskPanel td,
+  .taskPanel td:first-child,
+  .taskPanel td:last-child {
     border: 0;
     padding: 0;
     width: auto;
     font-size: 12px;
   }
-  td:first-child {
+  .taskPanel td:first-child {
     grid-column: 1/3;
     font-size: 14px;
     min-width: 0;
   }
-  td:nth-child(2) {
+  .taskPanel td:nth-child(2) {
     padding-left: 26px;
   }
-  td:last-child {
+  .taskPanel td:last-child {
     grid-column: 3;
     grid-row: 1;
   }
@@ -531,11 +493,7 @@ figcaption {
 }
 
 @media (max-width: 380px) {
-  .switcher button svg {
-    display: none;
-  }
   .appearance .switcher {
-    width: 134px;
+    width: 120px;
   }
 }
-
