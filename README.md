@@ -1,6 +1,6 @@
-# MM Studio · Personal Artifacts
+# MM Studio � Personal Artifacts
 
-A React starter with a working demo called Field Notes. The checklist, reading view, estimator and media player share navigation, typography, spacing and light, system and dark appearances.
+A React starter with a working demo called Field Notes. The checklist, reading view, estimator and media player share navigation, typography, spacing and two always-dark appearances. Midnight is the default. Slate raises the surface brightness for daytime. The app remembers your selection and ignores the operating system color scheme.
 
 ## Start
 
@@ -30,3 +30,4 @@ Open dist/Artifact.html directly in a browser. The build includes the example fo
 ## Sources
 
 [Untitled UI React](https://github.com/untitleduico/react) supplies components, utilities and theme files under the [MIT license](licenses/Untitled-UI.txt). [Untitled UI Icons](https://www.untitledui.com/license) is a separate dependency subject to its own terms. Inter is bundled via Fontsource under the SIL Open Font License. No paid components are included.
+

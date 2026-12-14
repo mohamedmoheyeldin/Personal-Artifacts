@@ -1,13 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useLayoutEffect, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "./components/base/buttons/button";
 import { BadgeWithDot, Badge } from "./components/base/badges/badges";
 import { Checkbox } from "./components/base/checkbox/checkbox";
 import { ProgressBarBase } from "./components/base/progress-indicators/progress-indicators";
 import {
-  Sun,
   Moon01,
-  Monitor01,
   CheckDone01,
   Calculator,
   Image01,
@@ -53,34 +51,29 @@ function stored(key, initial) {
   return [value, set];
 }
 function Appearance() {
-  const [mode, set] = stored("theme", "System");
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const sync = () =>
-      document.documentElement.classList.toggle(
-        "dark-mode",
-        mode === "Dark" || (mode === "System" && mq.matches),
-      );
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, [mode]);
+  const [saved, set] = stored("theme", "Midnight");
+  const mode = saved === "Slate" ? "Slate" : "Midnight";
+  useLayoutEffect(() => {
+    document.documentElement.classList.add("dark-mode");
+    document.documentElement.dataset.tone = mode.toLowerCase();
+    if (saved !== mode) set(mode);
+  }, [mode, saved, set]);
   return (
     <div className="switcher" role="group" aria-label="Appearance">
-      {[Sun, Monitor01, Moon01].map((Icon, i) => {
-        const label = ["Light", "System", "Dark"][i];
-        return (
-          <button
-            key={label}
-            aria-label={label}
-            title={label}
-            aria-pressed={label === mode}
-            onClick={() => set(label)}
-          >
-            <Icon size={17} />
-          </button>
-        );
-      })}
+      {["Midnight", "Slate"].map((label) => (
+        <button
+          key={label}
+          aria-pressed={label === mode}
+          onClick={() => set(label)}
+        >
+          {label === "Midnight" ? (
+            <Moon01 size={15} />
+          ) : (
+            <LayersThree01 size={15} />
+          )}
+          {label}
+        </button>
+      ))}
     </div>
   );
 }

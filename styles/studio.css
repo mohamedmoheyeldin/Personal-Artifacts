@@ -6,28 +6,30 @@
   font-display: swap;
 }
 :root {
-  --bg: #fff;
-  --rail: #f9fafb;
-  --ink: #181d27;
-  --soft: #535862;
-  --line: #e9eaeb;
-  --edge: #d5d7da;
-  --wash: #f4f3ff;
-  --violet: #6941c6;
-  --ring: #9e77ed;
-  --shadow: 0 1px 3px #1018280b, 0 1px 2px #10182807;
-}
-.dark-mode {
   color-scheme: dark;
-  --bg: #101319;
-  --rail: #161b23;
-  --ink: #e9edf3;
-  --soft: #a4adbb;
-  --line: #292f3a;
-  --edge: #414957;
+  --bg: #0d1119;
+  --rail: #111722;
+  --surface: #161d29;
+  --ink: #e0e6f0;
+  --soft: #a5b0c3;
+  --line: #293345;
+  --edge: #414e63;
   --wash: #30284b;
-  --violet: #c3adff;
-  --shadow: 0 2px 5px #08090c33;
+  --violet: #c5afff;
+  --ring: #b692f6;
+  --shadow: inset 0 1px 0 #ffffff05, 0 3px 10px #0002;
+  background: var(--bg);
+}
+:root[data-tone="slate"] {
+  --bg: #202938;
+  --rail: #192331;
+  --surface: #293546;
+  --ink: #f0f4fa;
+  --soft: #c2cfde;
+  --line: #404e63;
+  --edge: #596a82;
+  --wash: #403560;
+  --violet: #d6c6ff;
 }
 body {
   background: var(--bg);
@@ -149,7 +151,10 @@ nav button[aria-current],
   padding: 3px;
 }
 .switcher button {
-  height: 34px;
+  height: 36px;
+  font-size: 12px;
+  font-weight: 550;
+  gap: 4px;
   flex: 1;
   justify-content: center;
   color: var(--soft);
@@ -212,7 +217,7 @@ h2 {
 .panel,
 .stat,
 dialog {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
   box-shadow: var(--shadow);
@@ -417,7 +422,7 @@ figcaption {
   }
   .switcher {
     margin: 0;
-    width: 124px;
+    width: 163px;
   }
   nav {
     grid-row: 2;
@@ -522,6 +527,15 @@ figcaption {
     font-size: 13px;
     padding: 8px;
     gap: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .switcher button svg {
+    display: none;
+  }
+  .appearance .switcher {
+    width: 134px;
   }
 }
 
